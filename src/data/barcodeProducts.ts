@@ -26,6 +26,7 @@ export const barcodeProducts: BarcodeProduct[] = [
     description: 'Yashil rangli yozgi tantanali kostyum. Qadoq: polietilen paket, 1 komplekt.',
     brand: 'Sanam mchj',
     subtype: '10002102',
+    images: ['/products/summer-suit/main.jpg'],
   })),
   { gtin: '4780051340541', size: '46', name: 'Ko‘k rangli denim ikki qismli komplekt', description: 'Jinsi matodan tikilgan ikki qismli komplekt.', brand: 'Sanam мчж', subtype: '10002102' },
   { gtin: '4780051340558', size: '48', name: 'Ko‘k rangli denim ikki qismli komplekt', description: 'Jinsi matodan tikilgan ikki qismli komplekt.', brand: 'Sanam мчж', subtype: '10002102' },
