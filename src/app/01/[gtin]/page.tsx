@@ -42,6 +42,7 @@ export default async function BarcodeProductPage({ params }: PageProps) {
   const product = findBarcodeProduct(gtin);
   if (!product) notFound();
   const canonicalUrl = `https://www.sanamfactory.uz/01/0${product.gtin}`;
+  const variants = barcodeProducts.filter((item) => item.name === product.name && item.brand === product.brand && item.gtin !== product.gtin);
   const productStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -124,6 +125,19 @@ export default async function BarcodeProductPage({ params }: PageProps) {
               <dd className="font-mono font-bold">{product.subtype}</dd>
             </div>
           </dl>
+
+          {variants.length > 0 && (
+            <nav aria-label="Boshqa o‘lchamlar" className="border-t border-slate-100 pt-5">
+              <h2 className="font-bold text-[#1E1A5B]">Boshqa o‘lchamlar</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {variants.map((variant) => (
+                  <Link key={variant.gtin} href={`/01/0${variant.gtin}`} className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#1E1A5B] hover:border-amber-400">
+                    {variant.size}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          )}
 
           <Link href="/#contact" className="block rounded-xl bg-[#FFC107] px-5 py-4 text-center font-extrabold text-[#1E1A5B] transition hover:bg-amber-400">
             SANAM bilan bog‘lanish
