@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { gtin } = await params;
   const product = findBarcodeProduct(gtin);
   const canonicalUrl = product ? `https://www.sanamfactory.uz/01/0${product.gtin}` : undefined;
-  const title = product ? `${product.name} — ${product.size}-o‘lcham | SANAM` : 'Mahsulot topilmadi | SANAM';
+  const title = product ? `${product.name} — ${product.size}-o‘lcham, ${product.gtin} | SANAM` : 'Mahsulot topilmadi | SANAM';
   const description = product
-    ? `${product.name}, ${product.size}-o‘lcham. ${product.description} SANAM Factory mahsuloti.`
+    ? `${product.name}, ${product.size}-o‘lcham, barkod ${product.gtin}. ${product.description} SANAM Factory mahsuloti.`
     : 'SANAM mahsulot barkodi.';
 
   return {
@@ -53,6 +53,7 @@ export default async function BarcodeProductPage({ params }: PageProps) {
     brand: { '@type': 'Brand', name: product.brand },
     gtin13: product.gtin,
     size: product.size,
+    ...(product.images?.length ? { image: product.images.map((image) => `https://www.sanamfactory.uz${image}`) } : {}),
     additionalProperty: {
       '@type': 'PropertyValue',
       name: 'GS1 subtype',
