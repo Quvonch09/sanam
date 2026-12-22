@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { gtin } = await params;
   const product = findBarcodeProduct(gtin);
   const canonicalUrl = product ? `https://www.sanamfactory.uz/01/0${product.gtin}` : undefined;
-  const title = product ? `${product.name} — ${product.size}-o‘lcham, ${product.gtin} | SANAM` : 'Mahsulot topilmadi | SANAM';
+  const title = product ? `${product.name} — GTIN 0${product.gtin} | SANAM` : 'Mahsulot topilmadi | SANAM';
   const description = product
-    ? `${product.name}, ${product.size}-o‘lcham, barkod ${product.gtin}. ${product.description} SANAM Factory mahsuloti.`
+    ? `${product.name}. EAN-13: ${product.gtin}. GTIN-14: 0${product.gtin}. O‘lchami: ${product.size}.`
     : 'SANAM mahsulot barkodi.';
 
   return {
@@ -52,6 +52,7 @@ export default async function BarcodeProductPage({ params }: PageProps) {
     description: `${product.name}, ${product.size}-o‘lcham. ${product.description}`,
     brand: { '@type': 'Brand', name: product.brand },
     gtin13: product.gtin,
+    gtin14: `0${product.gtin}`,
     size: product.size,
     ...(product.images?.length ? { image: product.images.map((image) => `https://www.sanamfactory.uz${image}`) } : {}),
     additionalProperty: {
@@ -102,7 +103,7 @@ export default async function BarcodeProductPage({ params }: PageProps) {
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-amber-700">Mahsulot ma’lumoti</p>
             <h1 className="mt-2 text-2xl font-black leading-tight text-[#1E1A5B] sm:text-3xl">{product.name}</h1>
-            <p className="mt-3 leading-relaxed text-slate-600">{product.description}</p>
+            <p className="mt-3 leading-relaxed text-slate-600">{product.description} Ushbu variant o‘lchami: {product.size}.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -118,8 +119,12 @@ export default async function BarcodeProductPage({ params }: PageProps) {
 
           <dl className="space-y-3 border-t border-slate-100 pt-5 text-sm">
             <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
-              <dt className="text-slate-500">GTIN (EAN-13)</dt>
+              <dt className="text-slate-500">EAN-13 barkod</dt>
               <dd className="font-mono font-bold tracking-wide">{product.gtin}</dd>
+            </div>
+            <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
+              <dt className="text-slate-500">GTIN-14</dt>
+              <dd className="font-mono font-bold tracking-wide">0{product.gtin}</dd>
             </div>
             <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
               <dt className="text-slate-500">Mahsulot kodi</dt>

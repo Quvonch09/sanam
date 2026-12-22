@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const barcodeUrls = barcodeProducts.map((product) => ({
     url: `${baseUrl}/01/0${product.gtin}`,
-    lastModified: new Date(),
+    lastModified: new Date('2026-12-22'),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
@@ -28,6 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'daily' as const,
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/barcodes`,
+      lastModified: new Date('2026-12-22'),
     },
     {
       url: `${baseUrl}/scan`,
