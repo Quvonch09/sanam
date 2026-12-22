@@ -9,6 +9,7 @@ type PageProps = {
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
+const priceUzs = 180000;
 
 export function generateStaticParams() {
   return barcodeProducts.flatMap(({ gtin }) => [
@@ -54,6 +55,13 @@ export default async function BarcodeProductPage({ params }: PageProps) {
     gtin13: product.gtin,
     gtin14: `0${product.gtin}`,
     size: product.size,
+    offers: {
+      '@type': 'Offer',
+      url: canonicalUrl,
+      priceCurrency: 'UZS',
+      price: priceUzs,
+      availability: 'https://schema.org/InStock',
+    },
     ...(product.images?.length ? { image: product.images.map((image) => `https://www.sanamfactory.uz${image}`) } : {}),
     additionalProperty: {
       '@type': 'PropertyValue',
@@ -115,6 +123,12 @@ export default async function BarcodeProductPage({ params }: PageProps) {
               <p className="text-xs font-semibold text-slate-500">Brend</p>
               <p className="mt-2 font-bold">{product.brand}</p>
             </div>
+          </div>
+
+          <div className="rounded-2xl bg-amber-50 p-4">
+            <p className="text-xs font-semibold text-slate-500">Narx</p>
+            <p className="mt-1 text-xl font-black text-[#1E1A5B]">{new Intl.NumberFormat('uz-UZ').format(priceUzs)} so‘m</p>
+            <p className="mt-1 text-sm font-semibold text-green-700">Sotuvda mavjud</p>
           </div>
 
           <dl className="space-y-3 border-t border-slate-100 pt-5 text-sm">
